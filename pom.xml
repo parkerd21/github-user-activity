@@ -10,7 +10,7 @@
 
   <name>github-user-activity</name>
   <!-- FIXME change it to the project's website -->
-  <url>https://github.com/parkerd21/GitHubUserActivity</url>
+  <url>https://github.com/parkerd21/github-user-activity</url>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
