@@ -14,36 +14,36 @@ public class App
 {
     public static void main( String[] args )
     {
-        System.out.println( "Please enter a GitHub username to view their recent activity:");
+      System.out.println( "Please enter a GitHub username to view their recent activity:");
 
-        Scanner scanner = new Scanner(System.in);
-        String username = scanner.nextLine();
+      Scanner scanner = new Scanner(System.in);
+      String username = scanner.nextLine();
 
-        HttpClient client = HttpClient.newHttpClient();
+      HttpClient client = HttpClient.newHttpClient();
 
-        String encodedUsername = URLEncoder.encode(username, StandardCharsets.UTF_8).replace("+", "%20");
-        String url = String.format("https://api.github.com/users/%s/events/public", encodedUsername);
+      String encodedUsername = URLEncoder.encode(username, StandardCharsets.UTF_8).replace("+", "%20");
+      String url = String.format("https://api.github.com/users/%s/events/public", encodedUsername);
 
-        HttpRequest request = HttpRequest.newBuilder()
-          .uri(URI.create(url))
-          .header("Accept", "application/vnd.github+json")
-          .header("X-GitHub-Api-Version","2026-03-10")
-          .GET()
-          .build();
+      HttpRequest request = HttpRequest.newBuilder()
+        .uri(URI.create(url))
+        .header("Accept", "application/vnd.github+json")
+        .header("X-GitHub-Api-Version","2026-03-10")
+        .GET()
+        .build();
 
-        try 
-        {
-          HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-          System.out.println(response.body());
+      try 
+      {
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.body());
 
-          // TODO Parse response body and print out in readable format
-        } 
-        catch (Exception e)
-        {
-          System.err.println(e.getMessage());
-        }
+        // TODO Parse response body and print out in readable format
+      } 
+      catch (Exception e)
+      {
+        System.err.println(e.getMessage());
+      }
 
-        scanner.close();
+      scanner.close();
     }
 
 }
