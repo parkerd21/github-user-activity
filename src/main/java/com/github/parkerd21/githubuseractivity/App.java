@@ -12,6 +12,10 @@ import tools.jackson.databind.JsonNode;
 
 public class App 
 {
+    private static final String PUSH_EVENT = "PushEvent";
+    private static final String CREATE_EVENT = "CreateEvent";
+    private static final String PUBLIC_EVENT = "PublicEvent";
+
     public static void main( String[] args )
     {
       System.out.println( "Please enter a GitHub username to view their recent activity:");
@@ -34,9 +38,7 @@ public class App
       try 
       {
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        System.out.println(response.body());
-
-        // TODO Parse response body and print out in readable format
+        parseAndPrintJson(response.body());
       } 
       catch (Exception e)
       {
@@ -46,4 +48,33 @@ public class App
       scanner.close();
     }
 
+    public static String parseAndPrintJson(String json)
+    {
+      ObjectMapper mapper = new ObjectMapper();
+      JsonNode events = mapper.readTree(json);
+
+      for (JsonNode event : events)
+      {
+        String type = event.get("type").asString();
+        JsonNode repo = event.get("repo");
+        String repoName = repo.get("name").asString();
+        String createdAt = event.get("created_at").asString();
+
+        switch (type) {
+          case PUSH_EVENT:
+            System.out.println("Pushed commit to " + repoName + " at " + createdAt);
+            break;
+          case CREATE_EVENT:
+            System.out.println("Created event " + repoName + " at " + createdAt);
+            break;
+          case PUBLIC_EVENT:
+            System.out.println("Public event " + repoName + " at " + createdAt);
+            break;
+          default:
+            System.out.println(type + " " + repoName + " at " + createdAt);
+        }
+        System.out.println();
+      }
+      return "";
+    }
 }
