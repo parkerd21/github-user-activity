@@ -63,6 +63,11 @@ public class App
       }
       JsonNode events = mapper.readTree(json);
 
+      if (!events.isArray() || events.isEmpty())
+      {
+        System.out.println("No activity");
+        return;
+      }
       for (JsonNode event : events)
       {
         String type = event.get("type").asString();
