@@ -38,7 +38,12 @@ public class App
       try 
       {
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        parseAndPrintJson(response.body());
+        if (response.statusCode() != 200)
+        {
+          System.out.println("Error: Status " + response.statusCode() + " Unable to fetch activity for user " + username);
+        }
+        else 
+          parseAndPrintJson(response.body());
       } 
       catch (Exception e)
       {
@@ -48,9 +53,14 @@ public class App
       scanner.close();
     }
 
-    public static String parseAndPrintJson(String json)
+    public static void parseAndPrintJson(String json)
     {
       ObjectMapper mapper = new ObjectMapper();
+      if (json.isBlank())
+      {
+        System.out.println("Response body is blank. No activity to report");
+        return;
+      }
       JsonNode events = mapper.readTree(json);
 
       for (JsonNode event : events)
@@ -75,6 +85,5 @@ public class App
         }
         System.out.println();
       }
-      return "";
     }
 }
